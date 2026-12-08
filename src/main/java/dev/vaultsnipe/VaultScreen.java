@@ -27,7 +27,7 @@ public final class VaultScreen extends Screen {
     protected void init() {
         VaultConfig config = VaultConfig.get();
         int cx = this.width / 2;
-        int top = Math.max(10, this.height / 2 - 95);
+        int top = Math.max(10, this.height / 2 - 110);
         int leftX = cx - COL_W - 5;
         int rightX = cx + 5;
         int fullW = COL_W * 2 + 10;
@@ -40,10 +40,16 @@ public final class VaultScreen extends Screen {
         }).bounds(leftX, top + STEP, fullW, ROW_H).build();
         addRenderableWidget(master);
 
-        addRenderableWidget(label("[Ominous Vault]", leftX, top + STEP * 2 + 4, COL_W));
-        addRenderableWidget(label("[Vault]", rightX, top + STEP * 2 + 4, COL_W));
+        Button testMode = Button.builder(testText(config.clickAny), button -> {
+            config.clickAny = !config.clickAny;
+            button.setMessage(testText(config.clickAny));
+        }).bounds(leftX, top + STEP * 2, fullW, ROW_H).build();
+        addRenderableWidget(testMode);
 
-        int rowsTop = top + STEP * 3 + 4;
+        addRenderableWidget(label("[Ominous Vault]", leftX, top + STEP * 3 + 4, COL_W));
+        addRenderableWidget(label("[Vault]", rightX, top + STEP * 3 + 4, COL_W));
+
+        int rowsTop = top + STEP * 4 + 4;
         for (int i = 0; i < OMINOUS.length; i++) {
             addRenderableWidget(toggle(OMINOUS[i], true, leftX, rowsTop + i * STEP));
         }
@@ -74,6 +80,11 @@ public final class VaultScreen extends Screen {
     private static Component toggleText(Target target, boolean on) {
         return Component.literal(target.label + " : " + (on ? "ON" : "OFF"))
                 .withStyle(on ? ChatFormatting.GREEN : ChatFormatting.RED);
+    }
+
+    private static Component testText(boolean on) {
+        return Component.literal("Mode uji (klik apa saja, pakai key!): " + (on ? "ON" : "OFF"))
+                .withStyle(on ? ChatFormatting.GOLD : ChatFormatting.GRAY);
     }
 
     private static Component masterText(boolean on) {

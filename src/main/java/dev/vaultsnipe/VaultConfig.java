@@ -16,6 +16,8 @@ public final class VaultConfig {
 
     /** Saklar utama. Default mati supaya tidak ada klik otomatis tanpa disengaja. */
     public boolean enabled = false;
+    /** MODE UJI: klik vault apa pun yang aktif (tidak peduli item tampil) untuk mengumpulkan data pembanding. Memakai key! */
+    public boolean clickAny = false;
     /** Catat tiap klik otomatis + item yang akhirnya keluar. */
     public boolean logStats = true;
     public Set<String> ominous = new LinkedHashSet<>();

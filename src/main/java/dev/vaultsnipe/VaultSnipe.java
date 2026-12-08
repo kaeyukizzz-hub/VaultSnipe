@@ -34,6 +34,14 @@ public class VaultSnipe implements ModInitializer {
                                     config.enabled ? ChatFormatting.GREEN : ChatFormatting.RED);
                             return 1;
                         }))
+                        .then(literal("test").executes(context -> {
+                            VaultConfig config = VaultConfig.get();
+                            config.clickAny = !config.clickAny;
+                            VaultConfig.save();
+                            Msg.send("Mode uji " + (config.clickAny ? "ON (klik semua vault aktif, memakai key)" : "OFF"),
+                                    config.clickAny ? ChatFormatting.GOLD : ChatFormatting.GRAY);
+                            return 1;
+                        }))
                         .then(literal("stats").executes(context -> {
                             List<String> lines = Stats.lines();
                             if (lines.isEmpty()) {
